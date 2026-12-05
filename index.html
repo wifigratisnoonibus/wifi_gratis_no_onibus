@@ -258,6 +258,8 @@ const ARQUIVO_DADOS = "dados-vitrine.json";   // caminho relativo (funciona no G
 const CONEXAO = {
     url: "http://192.168.9.1:8081/conectar"
 };
+/* Veio do portal pelo botão "Ver os achadinhos e conectar" (?conectado=1): a internet já foi liberada. */
+const JA_CONECTADO = new URLSearchParams(location.search).get("conectado") === "1";
 
 const PADRAO = { porBlocoProdutos: 10, intervaloProdutosMs: 4500 };
 const PAUSA_APOS_TOQUE = 8000;   // depois que a pessoa mexe, o rodízio espera mais um pouco (lógica do site antigo)
@@ -579,6 +581,14 @@ $("btn-conectar").addEventListener("click", () => {
     }
     window.location.href = destino;   // mesma aba, sem abrir várias abas
 });
+
+/* Já conectado: troca o botão por uma confirmação e esconde o indicador flutuante. */
+if (JA_CONECTADO) {
+    $("conexao-titulo").textContent = "Você está conectado! ✓";
+    $("conexao").querySelector("p").textContent = "Aproveite seus 40 minutos de internet grátis e os achadinhos acima.";
+    $("btn-conectar").hidden = true;
+    $("fab-conexao").hidden = true;
+}
 
 /* ============================== 8. INICIALIZAÇÃO ============================== */
 let carrosselProd = null;
