@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#0B2519">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="description" content="Vitrine do Wi-Fi do Capitão: achadinhos da viagem.">
+    <title>Wi-Fi do Capitão | Vitrine</title>
+    <style>
+/* ==========================================================================
+   VITRINE — Wi-Fi do Capitão (GitHub Pages)
+   Cabeçalho: cópia fiel do cabeçalho do portal cativo recente.
+   Cartões, bolinhas e carrossel: reaproveitados do site antigo.
+   Sem bibliotecas, fontes ou imagens externas.
+   ========================================================================== */
+:root {
+    --page: #0B2519;
+    --green-700: #0F6B45; --green-600: #14804F; --green-800: #0C5636; --green-50: #EAF4EE;
+    --ink: #14201A; --ink-2: #44524B; --ink-3: #66746D;
+    --line: #DCE4DF; --soft: #F5F8F6;
+    --amber-600: #B9500B; --amber-50: #FCF7F1; --amber-line: #EBD9C6;
+    --red: #B42318; --red-bg: #FEF3F2;
+    --pix: #32BCAD;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--page); color: var(--ink);
+    display: flex; justify-content: center; align-items: flex-start;
+    min-height: 100vh; min-height: 100dvh; padding: 16px 12px; line-height: 1.45;
+}
+button, input, select { font: inherit; color: inherit; }
+[hidden] { display: none !important; }
+.ico { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+:focus-visible { outline: 3px solid rgba(20, 128, 79, 0.5); outline-offset: 2px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+
+.app-card { background: #fff; width: 100%; max-width: 440px; border-radius: 20px; overflow: hidden; box-shadow: 0 24px 48px rgba(0, 0, 0, 0.45); }
+
+/* ---------- Cabeçalho em formato de bilhete ---------- */
+.header { background: var(--green-700); color: #fff; display: flex; align-items: stretch; }
+.header-main { flex: 1; min-width: 0; padding: 22px 16px 22px 22px; }
+.header-bus { display: flex; margin-bottom: 12px; color: rgba(255, 255, 255, 0.92); }
+.header-bus svg { width: 56px; height: 56px; }
+.brand { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255, 255, 255, 0.78); margin-bottom: 4px; }
+.header h1 { font-size: 1.4rem; line-height: 1.2; font-weight: 700; letter-spacing: -0.01em; margin-bottom: 8px; }
+.header p { font-size: 0.9375rem; line-height: 1.45; color: rgba(255, 255, 255, 0.92); }
+.stub { position: relative; width: 98px; flex: none; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 0 10px; border-left: 2px dashed rgba(255, 255, 255, 0.4); }
+.stub::before, .stub::after { content: ""; position: absolute; left: -11px; width: 20px; height: 20px; border-radius: 50%; background: var(--page); }
+.stub::before { top: -10px; }
+.stub::after { bottom: -10px; }
+.stub .ico { font-size: 30px; stroke-width: 2.2; margin-bottom: 4px; }
+.stub strong { font-size: 2.2rem; line-height: 1; font-weight: 800; letter-spacing: 0.02em; }
+.stub span { font-size: 0.75rem; line-height: 1.2; margin-top: 4px; color: rgba(255, 255, 255, 0.88); }
+
+
+@media (max-width: 360px) {
+    .header-main { padding: 18px 12px 18px 18px; }
+    .header h1 { font-size: 1.25rem; }
+    .stub { width: 84px; padding: 0 6px; }
+}
+
+/* ---------- Vitrines ---------- */
+        .affiliates-section { padding: 18px 16px 18px; background: var(--amber-50); border-top: 1px solid var(--amber-line); }
+
+        .vit-top-bar { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; min-height: 20px; }
+        .vit-top-bar > span { font-size: 0.875rem; font-weight: 700; color: var(--ink); display: flex; align-items: center; gap: 7px; }
+        .vit-top-bar > span .ico { font-size: 16px; color: var(--green-700); }
+        .affiliates-section .vit-top-bar > span .ico { color: var(--amber-600); }
+        .ad-tag { font-size: 0.75rem; font-weight: 500; color: var(--ink-3); margin-left: 2px; }
+
+        .dots { display: flex; gap: 5px; }
+        .dot { position: relative; width: 7px; height: 7px; padding: 0; border: 0; border-radius: 50%; background: #C5D0CA; transition: all 0.3s; cursor: pointer; appearance: none; -webkit-appearance: none; }
+        .dot::after { content: ""; position: absolute; inset: -10px -3px; } /* área de toque maior que a bolinha */
+        .dot.active { background: var(--green-600); width: 18px; border-radius: 4px; }
+        .affiliates-section .dot { background: #E3CDB6; }
+        .affiliates-section .dot.active { background: var(--amber-600); }
+
+        .vit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; transition: opacity 0.35s ease-in-out; }
+        .vit-grid.fade-out { opacity: 0.15; }
+        .vit-grid > :only-child { grid-column: 1 / -1; }
+
+        /* Arrastar para o lado (só ativo quando há mais de um bloco) */
+        .vit-grid { user-select: none; -webkit-user-select: none; }
+        .vit-grid.is-swipeable { touch-action: pan-y; cursor: grab; }
+        .vit-grid.is-dragging { cursor: grabbing; }
+        .vit-grid a, .vit-grid img { -webkit-user-drag: none; }
+
+        .affiliate-card {
+            background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 10px;
+            text-align: center; display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+            text-decoration: none; color: inherit; transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        .affiliate-card { border-color: var(--amber-line); }
+        a.affiliate-card:hover { border-color: var(--amber-600); box-shadow: 0 4px 12px rgba(185, 80, 11, 0.14); }
+
+        .vit-img-wrap, .empty-placeholder-box { width: 100%; height: 84px; border-radius: 8px; display: flex; align-items: center; justify-content: center; margin-bottom: 9px; overflow: hidden; }
+        .vit-img-wrap { background: #fff; border: 1px solid #EDF1EE; padding: 6px; }
+        .vit-img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; }
+        .vit-img.vit-video { width: 100%; height: 100%; max-width: none; max-height: none; object-fit: contain; border-radius: 4px; background: transparent; }
+        .empty-placeholder-box { background: var(--soft); border: 1.5px dashed #BCC9C2; color: #8A9892; font-size: 22px; }
+        .affiliate-card .empty-placeholder-box { background: #fff; border-color: #E3CDB6; color: #B9946F; }
+
+        .vit-name { font-size: 0.875rem; font-weight: 700; color: var(--ink); line-height: 1.25; margin-bottom: 3px; }
+        .affiliate-price { font-size: 0.9375rem; font-weight: 800; color: var(--green-700); font-variant-numeric: tabular-nums; }
+
+        .affiliate-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; font-size: 0.78rem; font-weight: 700; padding: 8px 10px; border-radius: 8px; }
+        .affiliate-btn { background: var(--amber-600); color: #fff; }
+        .affiliate-btn .ico { font-size: 14px; }
+
+        
+
+/* ---------- Novidades desta versão: navegação por blocos, vídeos, avisos ---------- */
+.affiliates-section[hidden] { display: none; }
+.nav-blocos { display: flex; align-items: center; gap: 8px; }
+.seta { width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--line); background: #fff; color: var(--ink-2); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; font-size: 14px; position: relative; }
+.seta::after { content: ""; position: absolute; inset: -8px; }
+.seta:hover { background: var(--green-50); color: var(--green-800); border-color: var(--green-600); }
+.seta[hidden] { display: none; }
+.carga-aviso { margin: 0; padding: 14px 16px; background: #FFF4E5; border-bottom: 1px solid #F2C27B; color: #7A2412; font-size: 0.8125rem; line-height: 1.45; }
+.carga-aviso strong { display: block; font-size: 0.875rem; }
+.vazio-aviso { padding: 26px 20px; text-align: center; color: var(--ink-2); font-size: 0.9375rem; background: var(--soft); border-bottom: 1px solid var(--line); }
+
+/* Canal do WhatsApp (só aparece se configurado no painel) */
+.canal-section { padding: 16px; background: #fff; border-top: 1px solid var(--line); }
+.btn-whats { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; min-height: 52px; padding: 0 16px; border-radius: 12px; background: #25D366; color: #fff; font-size: 1rem; font-weight: 700; text-decoration: none; }
+.btn-whats:hover { background: #1EBE5A; }
+.btn-whats .ico { font-size: 22px; fill: currentColor; stroke: none; }
+
+/* ---------- Área de conexão (final da página) ---------- */
+.conexao { padding: 26px 20px 28px; background: var(--green-50); border-top: 1px solid #BFD9C9; text-align: center; scroll-margin-top: 16px; }
+.conexao:focus { outline: none; }
+.conexao-icone { width: 56px; height: 56px; border-radius: 50%; background: var(--green-700); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 28px; margin: 0 auto 12px; }
+.conexao h2 { font-size: 1.25rem; letter-spacing: -0.01em; margin-bottom: 6px; color: var(--ink); }
+.conexao p { font-size: 0.9375rem; color: var(--ink-2); margin-bottom: 16px; }
+.btn-conectar { width: 100%; height: 58px; padding: 0 16px; background: var(--green-600); color: #fff; border: none; border-radius: 12px; font-size: 1.125rem; font-weight: 700; cursor: pointer; box-shadow: 0 6px 16px rgba(15, 107, 69, 0.3); display: flex; align-items: center; justify-content: center; gap: 10px; transition: background-color 0.2s, transform 0.1s; text-decoration: none; }
+.btn-conectar:hover { background: var(--green-700); }
+.btn-conectar:active { transform: translateY(1px); }
+.btn-conectar .ico { font-size: 22px; }
+.conexao-status { margin-top: 14px; text-align: left; background: #FFF4E5; border: 1px solid #F2C27B; border-left: 4px solid var(--amber-600); color: #7A2412; font-size: 0.8125rem; font-weight: 600; line-height: 1.45; padding: 11px 12px; border-radius: 10px; }
+
+.site-footer { background: var(--soft); border-top: 1px solid var(--line); padding: 14px 20px calc(18px + 56px); text-align: center; }
+.copyright { font-size: 0.72rem; color: var(--ink-3); }
+
+/* ---------- Botão flutuante: SÓ INDICA onde fica o botão de conexão (não conecta) ---------- */
+.fab-conexao { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(14px + env(safe-area-inset-bottom, 0px)); z-index: 900; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px 0 14px; border-radius: 999px; border: 2px solid #fff; background: var(--green-700); color: #fff; font-size: 0.8125rem; font-weight: 700; cursor: pointer; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35); transition: opacity 0.2s, visibility 0.2s; white-space: nowrap; }
+.fab-conexao .ico { font-size: 16px; }
+.fab-conexao.is-hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+@media (min-width: 480px) { .fab-conexao { left: calc(50% + 110px); } }
+
+/* ---------- Vídeo/imagem dos cartões ---------- */
+.vit-img.vit-video { background: transparent; }
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }
+    </style>
+</head>
+<body>
+
+<main class="app-card">
+
+    <!-- ===================== CABEÇALHO (igual ao do portal cativo recente) ===================== -->
+    <header class="header">
+        <div class="header-main">
+            <span class="header-bus" aria-hidden="true">
+                <svg class="ico" viewBox="0 0 64 64" focusable="false">
+                    <path d="M19.3 9.3A18 18 0 0 1 44.7 9.3"/>
+                    <path d="M24.2 14.2A11 11 0 0 1 39.8 14.2"/>
+                    <circle cx="32" cy="22" r="2" fill="currentColor" stroke="none"/>
+                    <rect x="10" y="30" width="44" height="24" rx="5"/>
+                    <rect x="14" y="34" width="36" height="10" rx="2"/>
+                    <line x1="32" y1="34" x2="32" y2="44"/>
+                    <circle cx="19" cy="49" r="1.6" fill="currentColor" stroke="none"/>
+                    <circle cx="45" cy="49" r="1.6" fill="currentColor" stroke="none"/>
+                    <rect x="16" y="54" width="7" height="6" rx="2"/>
+                    <rect x="41" y="54" width="7" height="6" rx="2"/>
+                </svg>
+            </span>
+            <div class="brand" id="brand">Wi-Fi do Capitão</div>
+            <h1>Wi-Fi grátis no ônibus</h1>
+            <p>Este ônibus possui Wi-Fi gratuito. Economize seus dados móveis e aproveite!</p>
+        </div>
+        <div class="stub" aria-label="40 minutos grátis de Wi-Fi a bordo">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><circle cx="12" cy="20" r="1" fill="currentColor"/></svg>
+            <strong>40</strong>
+            <span>minutos grátis de Wi-Fi a bordo</span>
+        </div>
+    </header>
+
+    <div class="carga-aviso" id="carga-aviso" role="status" hidden></div>
+
+    <!-- ===================== ACHADINHOS (PRODUTOS AFILIADOS) ===================== -->
+    <section class="affiliates-section" id="sec-produtos" aria-label="Achadinhos da viagem" hidden>
+        <div class="vit-top-bar">
+            <span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>Achadinhos da viagem <span class="ad-tag">Publicidade</span></span>
+            <div class="nav-blocos">
+                <button type="button" class="seta" id="prod-ant" aria-label="Bloco anterior de produtos" hidden><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg></button>
+                <div class="dots" id="prod-dots"></div>
+                <button type="button" class="seta" id="prod-prox" aria-label="Próximo bloco de produtos" hidden><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></button>
+            </div>
+        </div>
+        <div class="vit-grid" id="prod-grid"></div>
+    </section>
+
+    <div class="vazio-aviso" id="vazio-aviso" hidden>Em breve, achadinhos por aqui. Enquanto isso, conecte-se abaixo.</div>
+
+    <!-- ===================== CANAL DO WHATSAPP (opcional) ===================== -->
+    <section class="canal-section" id="canal-section" aria-label="Canal do WhatsApp" hidden>
+        <a class="btn-whats" id="canal-link" href="#" target="_blank" rel="noopener noreferrer"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 14.95L2 22l5.2-1.5A9.95 9.95 0 1 0 12.04 2zm5.8 14.1c-.25.7-1.45 1.35-2 1.4-.5.05-1.15.07-1.85-.12a15 15 0 0 1-1.7-.63c-3-1.3-4.95-4.3-5.1-4.5-.15-.2-1.2-1.6-1.2-3.05s.75-2.15 1.05-2.45c.27-.3.6-.37.8-.37h.58c.18 0 .43-.07.67.52.25.6.85 2.07.92 2.22.08.15.13.32.03.52-.1.2-.15.32-.3.5-.15.17-.32.38-.45.52-.15.15-.3.3-.13.6.17.3.77 1.27 1.65 2.05 1.13 1 2.1 1.32 2.4 1.47.3.15.47.12.65-.07.17-.2.75-.87.95-1.17.2-.3.4-.25.67-.15.27.1 1.72.82 2.02.97.3.15.5.22.57.35.08.12.08.72-.17 1.42z"/></svg>Seguir o canal no WhatsApp</a>
+    </section>
+
+    <!-- ===================== BOTÃO VERDADEIRO DE CONEXÃO (final da página) ===================== -->
+    <section class="conexao" id="conexao" tabindex="-1" aria-labelledby="conexao-titulo">
+        <div class="conexao-icone" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><circle cx="12" cy="20" r="1" fill="currentColor"/></svg></div>
+        <h2 id="conexao-titulo">Pronto para navegar?</h2>
+        <p>Toque no botão abaixo para se conectar ao Wi-Fi do ônibus.</p>
+        <button type="button" class="btn-conectar" id="btn-conectar"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><circle cx="12" cy="20" r="1" fill="currentColor"/></svg>Conectar ao Wi-Fi</button>
+        <div class="conexao-status" id="conexao-status" role="status" aria-live="polite" hidden></div>
+    </section>
+
+    <footer class="site-footer">
+        <p class="copyright" id="copyright">Wi-Fi do Capitão · Goiânia</p>
+    </footer>
+</main>
+
+<!-- Botão flutuante: apenas INDICA que o botão de conexão está no final da página -->
+<button type="button" class="fab-conexao" id="fab-conexao" aria-label="Ir para o botão de conexão no final da página">
+    <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><circle cx="12" cy="20" r="1" fill="currentColor"/></svg>
+    Conexão no final da página
+    <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" style="stroke-width:2.5"><polyline points="6 9 12 15 18 9"/></svg>
+</button>
+
+<script>
+"use strict";
+/* ============================================================================
+   VITRINE DO WI-FI DO CAPITÃO — lógica
+   Seções:
+     1. CONFIGURAÇÃO (arquivo de dados, conexão, tempos)
+     2. SEGURANÇA E UTILITÁRIOS (escape de texto, links, caminhos de mídia)
+     3. CARGA DOS DADOS (dados-vitrine.json publicado no repositório)
+     4. CARTÕES DE ACHADINHOS E VÍDEOS (só rodam quando visíveis)
+     5. CARROSSEL POR BLOCOS (automático + toque/mouse + setas + bolinhas)
+     6. CANAL DO WHATSAPP
+     7. BOTÃO FLUTUANTE (apenas indicador) E BOTÃO VERDADEIRO DE CONEXÃO
+     8. INICIALIZAÇÃO
+   ========================================================================== */
+
+/* ============================== 1. CONFIGURAÇÃO ============================== */
+const ARQUIVO_DADOS = "dados-vitrine.json";   // caminho relativo (funciona no GitHub Pages)
+
+/* ---- PONTO DE INTEGRAÇÃO COM OPENNDS / FAS (a configurar em etapa posterior) ----
+   url: endereço para onde o botão "Conectar ao Wi-Fi" leva o passageiro.
+   Vazio = integração ainda NÃO configurada: o botão apenas informa isso, sem fingir conexão.
+   Esta página NÃO autentica ninguém e NÃO substitui o OpenNDS/FAS; quem libera a internet é o
+   roteador. Nunca coloque faskey, senha ou token aqui. Veja docs/ARQUITETURA-E-PUBLICACAO.md. */
+const CONEXAO = {
+    url: ""
+};
+
+const PADRAO = { porBlocoProdutos: 10, intervaloProdutosMs: 4500 };
+const PAUSA_APOS_TOQUE = 8000;   // depois que a pessoa mexe, o rodízio espera mais um pouco (lógica do site antigo)
+
+/* ============================== 2. SEGURANÇA E UTILITÁRIOS ============================== */
+const $ = (id) => document.getElementById(id);
+/* Textos vindos do JSON entram via innerHTML: sempre escapados. */
+function esc(valor) {
+    return String(valor == null ? "" : valor)
+        .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+}
+/* Link: só http(s). "#" ou vazio = sem link. Esquemas perigosos (javascript:, data:) são recusados. */
+function linkSeguro(link) {
+    const l = String(link || "").trim();
+    if (!l || l === "#") return null;
+    if (/^https?:\/\//i.test(l)) return l;
+    if (/^[a-z][a-z0-9+.-]*:/i.test(l)) return null;
+    return "https://" + l.replace(/^\/+/, "");
+}
+/* Mídia: somente arquivos da própria vitrine (assets/imagens ou assets/videos), sem "..", sem URL externa. */
+function caminhoMidia(c, pasta) {
+    const s = String(c || "").trim();
+    const re = pasta === "videos" ? /^assets\/videos\/[A-Za-z0-9._-]+\.mp4$/i : /^assets\/imagens\/[A-Za-z0-9._-]+\.(jpe?g|png|webp|gif)$/i;
+    return re.test(s) && s.indexOf("..") === -1 ? s : "";
+}
+function comVersao(caminho, v) { return caminho + (v ? "?v=" + encodeURIComponent(String(v).replace(/[^A-Za-z0-9_-]/g, "").slice(0, 20)) : ""); }
+
+const ICON_BAG = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>';
+const ICON_PLUS = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>';
+
+/* ============================== 3. CARGA DOS DADOS ============================== */
+/* Formato (dados-vitrine.json): ver docs/ARQUITETURA-E-PUBLICACAO.md */
+function normalizarItem(it, tipoLista) {
+    if (!it || typeof it !== "object") return null;
+    const nome = String(it.nome || "").trim().slice(0, 120);
+    if (!nome) return null;
+    const m = it.midia && typeof it.midia === "object" ? it.midia : {};
+    const ehVideo = m.tipo === "video" && caminhoMidia(m.arquivo, "videos");
+    const imagem = caminhoMidia(ehVideo ? m.poster : m.arquivo, "imagens");
+    return {
+        nome,
+        detalhe: String(it.preco || "").trim().slice(0, 160),
+        link: linkSeguro(it.link),
+        video: ehVideo ? comVersao(m.arquivo, m.v) : "",
+        imagem: imagem ? comVersao(imagem, m.v) : ""
+    };
+}
+async function carregarDados() {
+    const resp = await fetch(ARQUIVO_DADOS, { cache: "no-cache" });
+    if (!resp.ok) throw new Error("HTTP " + resp.status);
+    const j = await resp.json();
+    if (!j || typeof j !== "object") throw new Error("formato inválido");
+    const cfg = Object.assign({}, PADRAO, j.config || {});
+    const bloco = (n, pad) => { n = Math.floor(Number(n)); return n >= 1 && n <= 50 ? n : pad; };
+    return {
+        porBlocoProdutos: bloco(cfg.porBlocoProdutos, PADRAO.porBlocoProdutos),
+        canalWhatsapp: linkSeguro(cfg.canalWhatsapp),
+        produtos: (Array.isArray(j.produtos) ? j.produtos : []).map(i => normalizarItem(i, "produtos")).filter(Boolean)
+    };
+}
+
+/* ============================== 4. CARTÕES E VÍDEOS ============================== */
+function montarCard(item) {
+    const tag = item.link ? "a" : "div";
+    const attrs = item.link ? ` href="${esc(item.link)}" target="_blank" rel="sponsored noopener noreferrer"` : "";
+    const classe = "affiliate-card";
+    let midia;
+    if (item.video) {
+        midia = `<div class="vit-img-wrap"><video class="vit-img vit-video" data-src="${esc(item.video)}"${item.imagem ? ` poster="${esc(item.imagem)}"` : ""} muted loop playsinline preload="none" aria-label="${esc(item.nome)}"></video></div>`;
+    } else if (item.imagem) {
+        midia = `<div class="vit-img-wrap"><img src="${esc(item.imagem)}" alt="${esc(item.nome)}" class="vit-img" loading="lazy" decoding="async"></div>`;
+    } else {
+        midia = `<div class="empty-placeholder-box">${ICON_PLUS}</div>`;
+    }
+    const detalhe = item.detalhe
+        ? `<div class="affiliate-price">${esc(item.detalhe)}</div>` : "";
+    const botao = item.link ? `<span class="affiliate-btn">${ICON_BAG}Comprar agora</span>` : "";
+    return `<${tag} class="${classe}"${attrs}><div>${midia}<div class="vit-name">${esc(item.nome)}</div>${detalhe}</div>${botao}</${tag}>`;
+}
+
+/* Vídeos: só o bloco que está na tela existe no DOM; dentro dele, cada vídeo só baixa e toca quando fica visível. */
+const observadorVideos = ("IntersectionObserver" in window) ? new IntersectionObserver((entradas) => {
+    entradas.forEach(en => {
+        const v = en.target;
+        if (en.isIntersecting) {
+            if (!v.getAttribute("src") && v.dataset.src) v.src = v.dataset.src;
+            v.muted = true;
+            const r = v.play(); if (r && r.catch) r.catch(() => {});   // se falhar, o poster continua visível
+        } else { try { v.pause(); } catch (e) {} }
+    });
+}, { rootMargin: "120px", threshold: 0.1 }) : null;
+
+function hidratarVideos(raiz) {
+    raiz.querySelectorAll("video[data-src]").forEach(v => {
+        v.muted = true;
+        if (observadorVideos) observadorVideos.observe(v);
+        else { v.src = v.dataset.src; const r = v.play(); if (r && r.catch) r.catch(() => {}); }
+    });
+}
+function soltarVideos(raiz) {
+    raiz.querySelectorAll("video").forEach(v => {
+        if (observadorVideos) observadorVideos.unobserve(v);
+        try { v.pause(); v.removeAttribute("src"); v.load(); } catch (e) {}   // libera a conexão/memória do bloco que saiu
+    });
+}
+
+/* ============================== 5. CARROSSEL POR BLOCOS ============================== */
+/* Adaptado do carrossel do site antigo: agora o tamanho do bloco vem dos dados (10 produtos por padrão),
+   com setas e bolinhas, arraste por dedo/mouse, rodízio automático e pausa após qualquer interação. */
+function criarCarrossel({ lista, gridId, dotsId, antId, proxId, intervalo, porBloco }) {
+    const grid = $(gridId), dotsEl = $(dotsId), btnAnt = $(antId), btnProx = $(proxId);
+    const total = Math.max(1, Math.ceil(lista.length / porBloco));
+    const SLIDE_PX = 40;
+    let atual = 0, timer = null, ocupado = false, destruido = false;
+    let inicio = null, houveArraste = false;
+    let segurando = false, sobre = false, foco = false;   // pausam o rodízio para o toque não se perder
+    const T = [];                                          // timeouts de transição (limpos em destruir)
+    const tm = (fn, ms) => { const id = setTimeout(fn, ms); T.push(id); return id; };
+
+    function desenharDots() {
+        dotsEl.innerHTML = "";
+        if (total <= 1) return;
+        for (let i = 0; i < total; i++) {
+            const dot = document.createElement("button");
+            dot.type = "button";
+            dot.className = "dot" + (i === atual ? " active" : "");
+            dot.setAttribute("aria-label", `Ver bloco ${i + 1} de ${total}`);
+            if (i === atual) dot.setAttribute("aria-current", "true");
+            dot.addEventListener("click", () => { if (i !== atual) ir(i, i > atual ? 1 : -1); });
+            dotsEl.appendChild(dot);
+        }
+    }
+    function desenhar() {
+        soltarVideos(grid);
+        const ini = atual * porBloco;
+        grid.innerHTML = lista.slice(ini, ini + porBloco).map(item => montarCard(item)).join("");
+        hidratarVideos(grid);
+        desenharDots();
+        // evita que a página "pule" quando um bloco tem menos itens que o anterior
+        grid.style.minHeight = Math.max(parseFloat(grid.style.minHeight) || 0, grid.offsetHeight) + "px";
+    }
+    function limparEstilo() { grid.style.transition = ""; grid.style.transform = ""; grid.style.opacity = ""; }
+
+    // dir: 0 = rodízio automático (esmaece), 1 = próximo, -1 = anterior (desliza)
+    function trocar(novo, dir) {
+        if (ocupado || destruido || novo === atual) return;
+        ocupado = true;
+        if (dir === 0) {
+            grid.classList.add("fade-out");
+            tm(() => { if (destruido) return; atual = novo; desenhar(); grid.classList.remove("fade-out"); ocupado = false; }, 250);
+            return;
+        }
+        grid.style.transition = "transform 0.18s ease, opacity 0.18s ease";
+        grid.style.transform = `translateX(${-dir * SLIDE_PX}px)`;
+        grid.style.opacity = "0";
+        tm(() => {
+            if (destruido) return;
+            atual = novo; desenhar();
+            grid.style.transition = "none";
+            grid.style.transform = `translateX(${dir * SLIDE_PX}px)`;
+            void grid.offsetWidth;
+            grid.style.transition = "transform 0.22s ease, opacity 0.22s ease";
+            grid.style.transform = "translateX(0)";
+            grid.style.opacity = "1";
+            tm(() => { limparEstilo(); ocupado = false; }, 230);
+        }, 180);
+    }
+    function agendar(ms) {
+        clearTimeout(timer);
+        if (total <= 1 || destruido) return;
+        timer = setTimeout(() => {
+            if (segurando || sobre || foco || document.hidden) { agendar(1000); return; }
+            trocar((atual + 1) % total, 0);
+            agendar(intervalo);
+        }, ms);
+    }
+    function ir(novo, dir) { trocar(novo, dir); agendar(PAUSA_APOS_TOQUE); }
+
+    /* ---- arrastar (dedo ou mouse) ---- */
+    function encerrarGesto() {
+        window.removeEventListener("pointermove", aoMover);
+        window.removeEventListener("pointerup", aoSoltar);
+        window.removeEventListener("pointercancel", aoCancelar);
+        inicio = null;
+    }
+    function voltarAoLugar() {
+        grid.classList.remove("is-dragging");
+        grid.style.transition = "transform 0.2s ease, opacity 0.2s ease";
+        grid.style.transform = "translateX(0)";
+        grid.style.opacity = "1";
+        tm(() => { if (!ocupado) limparEstilo(); }, 210);
+    }
+    function aoIniciar(e) {
+        houveArraste = false;
+        if (total <= 1 || ocupado) return;
+        if (e.pointerType === "mouse" && e.button !== 0) return;
+        inicio = { x: e.clientX, y: e.clientY, id: e.pointerId, decidido: false, arrastando: false, dx: 0 };
+        window.addEventListener("pointermove", aoMover);
+        window.addEventListener("pointerup", aoSoltar);
+        window.addEventListener("pointercancel", aoCancelar);
+    }
+    function aoMover(e) {
+        if (!inicio || e.pointerId !== inicio.id) return;
+        const dx = e.clientX - inicio.x, dy = e.clientY - inicio.y;
+        if (!inicio.decidido) {
+            if (Math.abs(dx) < 6 && Math.abs(dy) < 6) return;
+            inicio.decidido = true;
+            if (Math.abs(dy) > Math.abs(dx)) { encerrarGesto(); return; }   // é rolagem da página
+            inicio.arrastando = true;
+            clearTimeout(timer);
+            grid.classList.add("is-dragging");
+            grid.style.transition = "none";
+        }
+        inicio.dx = dx;
+        grid.style.transform = `translateX(${dx * 0.5}px)`;
+        grid.style.opacity = String(1 - Math.min(Math.abs(dx) / 260, 0.45));
+    }
+    function aoSoltar(e) {
+        if (!inicio || e.pointerId !== inicio.id) return;
+        const { arrastando, dx } = inicio;
+        encerrarGesto();
+        if (!arrastando) return;
+        houveArraste = Math.abs(dx) > 8;   // evita abrir o link sem querer ao soltar o dedo
+        if (houveArraste) tm(() => { houveArraste = false; }, 400);   // nunca deixa o bloqueio "preso"
+        grid.classList.remove("is-dragging");
+        if (Math.abs(dx) >= 45) {
+            const dir = dx < 0 ? 1 : -1;   // arrastar para a esquerda = próximo bloco
+            ir((atual + dir + total) % total, dir);
+        } else { voltarAoLugar(); agendar(PAUSA_APOS_TOQUE); }
+    }
+    function aoCancelar() {
+        if (!inicio) return;
+        const estavaArrastando = inicio.arrastando;
+        encerrarGesto();
+        if (estavaArrastando) { voltarAoLugar(); agendar(PAUSA_APOS_TOQUE); }
+    }
+    const bloquearCliqueAposArraste = (e) => { if (houveArraste) { e.preventDefault(); e.stopPropagation(); houveArraste = false; } };
+    const bloquearArrastoNativo = (e) => e.preventDefault();
+    function aoPressionar() {
+        segurando = true; clearTimeout(timer);
+        window.addEventListener("pointerup", aoLiberar);
+        window.addEventListener("pointercancel", aoLiberar);
+    }
+    function aoLiberar() {
+        segurando = false;
+        window.removeEventListener("pointerup", aoLiberar);
+        window.removeEventListener("pointercancel", aoLiberar);
+        agendar(PAUSA_APOS_TOQUE);
+    }
+    const aoEntrar = (e) => { if (e.pointerType === "mouse") { sobre = true; clearTimeout(timer); } };
+    const aoSair = (e) => { if (e.pointerType === "mouse") { sobre = false; agendar(intervalo); } };
+    const aoFocar = () => { foco = true; clearTimeout(timer); };
+    const aoDesfocar = () => { foco = false; agendar(intervalo); };
+    const aoAnterior = () => ir((atual - 1 + total) % total, -1);
+    const aoProximo = () => ir((atual + 1) % total, 1);
+
+    desenhar();
+    btnAnt.hidden = btnProx.hidden = total <= 1;
+    if (total > 1) {
+        btnAnt.addEventListener("click", aoAnterior);
+        btnProx.addEventListener("click", aoProximo);
+        grid.addEventListener("pointerdown", aoPressionar);
+        grid.addEventListener("pointerenter", aoEntrar);
+        grid.addEventListener("pointerleave", aoSair);
+        grid.addEventListener("focusin", aoFocar);
+        grid.addEventListener("focusout", aoDesfocar);
+        grid.classList.add("is-swipeable");
+        grid.addEventListener("pointerdown", aoIniciar);
+        grid.addEventListener("click", bloquearCliqueAposArraste, true);
+        grid.addEventListener("dragstart", bloquearArrastoNativo);
+        agendar(intervalo);
+    } else { grid.classList.remove("is-swipeable"); }
+
+    return {
+        irPara: (i) => ir(i, i > atual ? 1 : -1),
+        estado: () => ({ atual, total }),
+        destruir() {
+            destruido = true;
+            clearTimeout(timer); T.forEach(clearTimeout); encerrarGesto();
+            btnAnt.removeEventListener("click", aoAnterior); btnProx.removeEventListener("click", aoProximo);
+            grid.removeEventListener("pointerdown", aoIniciar); grid.removeEventListener("pointerdown", aoPressionar);
+            grid.removeEventListener("pointerenter", aoEntrar); grid.removeEventListener("pointerleave", aoSair);
+            grid.removeEventListener("focusin", aoFocar); grid.removeEventListener("focusout", aoDesfocar);
+            window.removeEventListener("pointerup", aoLiberar); window.removeEventListener("pointercancel", aoLiberar);
+            grid.removeEventListener("click", bloquearCliqueAposArraste, true); grid.removeEventListener("dragstart", bloquearArrastoNativo);
+            grid.classList.remove("is-swipeable", "is-dragging", "fade-out");
+            limparEstilo(); grid.style.minHeight = ""; soltarVideos(grid);
+        }
+    };
+}
+
+/* ============================== 6. CANAL DO WHATSAPP ============================== */
+function mostrarCanal(url) {
+    const sec = $("canal-section");
+    if (!url) { sec.hidden = true; return; }   // sem endereço configurado: nada de botão quebrado
+    $("canal-link").href = url;
+    sec.hidden = false;
+}
+
+/* ============================== 7. BOTÃO FLUTUANTE E BOTÃO DE CONEXÃO ============================== */
+const reduzMovimento = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+/* O botão flutuante NÃO conecta: só rola até o botão verdadeiro, no final da página. */
+$("fab-conexao").addEventListener("click", () => {
+    $("conexao").scrollIntoView({ behavior: reduzMovimento ? "auto" : "smooth", block: "center" });
+    $("conexao").focus({ preventScroll: true });
+});
+if ("IntersectionObserver" in window) {   // some quando a área de conexão já está na tela
+    new IntersectionObserver((en) => { $("fab-conexao").classList.toggle("is-hidden", en[0].isIntersecting); }, { threshold: 0.35 }).observe($("conexao"));
+}
+/* Botão verdadeiro de conexão. Sem CONEXAO.url, informa honestamente que ainda não está ativo. */
+$("btn-conectar").addEventListener("click", () => {
+    const destino = CONEXAO.url && /^https?:\/\//i.test(CONEXAO.url) ? CONEXAO.url : "";
+    const st = $("conexao-status");
+    if (!destino) {   // PONTO DE INTEGRAÇÃO OpenNDS/FAS ainda não configurado: não simula conexão
+        st.textContent = "A conexão ainda não foi ativada neste ônibus. Nenhuma conexão foi feita. Avise o responsável a bordo.";
+        st.hidden = false;
+        return;
+    }
+    window.location.href = destino;   // mesma aba, sem abrir várias abas
+});
+
+/* ============================== 8. INICIALIZAÇÃO ============================== */
+let carrosselProd = null;
+function mostrarAviso(titulo, texto) {
+    const a = $("carga-aviso");
+    a.innerHTML = "<strong></strong><span></span>";
+    a.firstChild.textContent = titulo; a.lastChild.textContent = texto;
+    a.hidden = false;
+}
+async function iniciar() {
+    let dados;
+    try { dados = await carregarDados(); }
+    catch (err) {
+        console.warn("Não foi possível carregar " + ARQUIVO_DADOS + ":", err);
+        mostrarAviso("Não foi possível carregar a vitrine", location.protocol === "file:"
+            ? "Abra esta página por um servidor (não clicando duas vezes no arquivo). Veja as instruções no README."
+            : "Tente atualizar a página. Você ainda pode se conectar no final da página.");
+        $("vazio-aviso").hidden = true;
+        return;
+    }
+    if (carrosselProd) carrosselProd.destruir();
+    carrosselProd = null;
+    $("sec-produtos").hidden = dados.produtos.length === 0;
+    $("vazio-aviso").hidden = dados.produtos.length > 0;
+    if (dados.produtos.length) carrosselProd = criarCarrossel({ lista: dados.produtos, gridId: "prod-grid", dotsId: "prod-dots", antId: "prod-ant", proxId: "prod-prox", intervalo: PADRAO.intervaloProdutosMs, porBloco: dados.porBlocoProdutos });
+    mostrarCanal(dados.canalWhatsapp);
+    window.__vitrine = { produtos: () => carrosselProd };   // gancho para testes automatizados
+}
+iniciar();
+
+</script>
+</body>
+</html>
