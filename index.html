@@ -635,7 +635,10 @@ if (JA_CONECTADO) {
     $("conexao-titulo").textContent = "Você está conectado! ✓";
     $("conexao").querySelector("p").textContent = "Aproveite seus 40 minutos de internet grátis e os achadinhos acima.";
     $("btn-conectar").hidden = true;
-    $("fab-conexao").hidden = true;
+    /* O botão flutuante continua, levando ao final da página (canal do WhatsApp e confirmação). */
+    const fab = $("fab-conexao");
+    fab.setAttribute("aria-label", "Ir para o final da página");
+    fab.innerHTML = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" style="stroke-width:2.5"><polyline points="6 9 12 15 18 9"/></svg> Ir para o final da página';
 }
 
 /* ============================== 8. INICIALIZAÇÃO ============================== */
