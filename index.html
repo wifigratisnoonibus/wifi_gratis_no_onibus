@@ -279,6 +279,19 @@ const CONEXAO = {
 };
 /* Veio do portal pelo botão "Ver os achadinhos e conectar" (?conectado=1): a internet já foi liberada. */
 const JA_CONECTADO = new URLSearchParams(location.search).get("conectado") === "1";
+/* Dentro do ônibus (veio do portal): os cliques passam pelo roteador para serem contados no painel.
+   Fora do ônibus (alguém abriu em casa): o link vai direto para a loja. */
+const ROTEADOR_CLIQUE = "http://192.168.9.1:8081/ir";
+const NO_ONIBUS = (function () {
+    const q = new URLSearchParams(location.search);
+    let s = q.has("onibus") || q.has("conectado");
+    try { if (s) sessionStorage.setItem("wc_onibus", "1"); else s = sessionStorage.getItem("wc_onibus") === "1"; } catch (e) {}
+    return s;
+})();
+function linkContado(item) {
+    if (!NO_ONIBUS || !item.link) return item.link;
+    return ROTEADOR_CLIQUE + "?p=" + encodeURIComponent(item.id || "") + "&n=" + encodeURIComponent(item.nome.slice(0, 80)) + "&u=" + encodeURIComponent(item.link);
+}
 
 const PADRAO = { porBlocoProdutos: 10, intervaloProdutosMs: 4500 };
 const PAUSA_APOS_TOQUE = 8000;   // depois que a pessoa mexe, o rodízio espera mais um pouco (lógica do site antigo)
@@ -320,6 +333,7 @@ function normalizarItem(it, tipoLista) {
     const ehVideo = m.tipo === "video" && caminhoMidia(m.arquivo, "videos");
     const imagem = caminhoMidia(ehVideo ? m.poster : m.arquivo, "imagens");
     return {
+        id: String(it.id || "").replace(/[^A-Za-z0-9_-]/g, "").slice(0, 40),
         nome,
         detalhe: String(it.preco || "").trim().slice(0, 160),
         link: linkSeguro(it.link),
@@ -345,7 +359,7 @@ async function carregarDados() {
 const ICON_SHARE = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>';
 function montarCard(item) {
     const classe = "affiliate-card";
-    const linkAttrs = item.link ? ` href="${esc(item.link)}" target="_blank" rel="sponsored noopener noreferrer"` : "";
+    const linkAttrs = item.link ? ` href="${esc(linkContado(item))}" target="_blank" rel="sponsored noopener noreferrer"` : "";
     let midia;
     if (item.video) {
         midia = `<div class="vit-img-wrap"><video class="vit-img vit-video" data-src="${esc(item.video)}"${item.imagem ? ` poster="${esc(item.imagem)}"` : ""} muted loop playsinline preload="none" aria-label="${esc(item.nome)}"></video></div>`;
