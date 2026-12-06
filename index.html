@@ -158,6 +158,12 @@ button, input, select { font: inherit; color: inherit; }
 .fab-conexao.is-hidden { opacity: 0; visibility: hidden; pointer-events: none; }
 @media (min-width: 480px) { .fab-conexao { left: calc(50% + 110px); } }
 
+/* ---------- Relógio da internet (só depois de conectar) ---------- */
+.relogio { position: sticky; top: 0; z-index: 800; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 14px; font-size: 0.9rem; font-weight: 700; text-align: center; line-height: 1.35; background: #0F6B45; color: #fff; transition: background-color .3s; }
+.relogio.acabando { background: #B9500B; animation: piscar 1.2s ease-in-out infinite; }
+.relogio.acabou { background: #B42318; font-size: 0.95rem; }
+@keyframes piscar { 50% { opacity: .75; } }
+
 /* ---------- Vídeo/imagem dos cartões ---------- */
 .vit-img.vit-video { background: transparent; }
 
@@ -196,6 +202,7 @@ button, input, select { font: inherit; color: inherit; }
         </div>
     </header>
 
+    <div class="relogio" id="relogio" role="status" aria-live="polite" hidden></div>
     <div class="carga-aviso" id="carga-aviso" role="status" hidden></div>
 
     <!-- ===================== ACHADINHOS (PRODUTOS AFILIADOS) ===================== -->
@@ -640,6 +647,31 @@ if (JA_CONECTADO) {
     fab.setAttribute("aria-label", "Ir para o final da página");
     fab.innerHTML = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" style="stroke-width:2.5"><polyline points="6 9 12 15 18 9"/></svg> Ir para o final da página';
 }
+
+/* Relógio: mostra quanto tempo de internet falta (o roteador manda a hora do fim em ?ate=). */
+(function relogioInternet() {
+    const ate = Number(new URLSearchParams(location.search).get("ate")) * 1000;
+    if (!JA_CONECTADO || !(ate > 0)) return;
+    const el = $("relogio");
+    const hora = new Date(ate).toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
+    function atualizar() {
+        const faltam = Math.ceil((ate - Date.now()) / 60000);
+        el.hidden = false;
+        if (faltam <= 0) {
+            el.className = "relogio acabou";
+            el.textContent = "⛔ Seu tempo de internet acabou! Para conectar de novo, desligue e ligue o Wi-Fi do celular.";
+            $("conexao-titulo").textContent = "Seu tempo acabou";
+            $("conexao").querySelector("p").textContent = "Desligue e ligue o Wi-Fi do celular: o cadastro abre de novo e você ganha mais 40 minutos.";
+            clearInterval(timer);
+            return;
+        }
+        el.className = "relogio" + (faltam <= 5 ? " acabando" : "");
+        el.textContent = (faltam <= 5 ? "⚠️ Faltam só " : "⏱️ Internet grátis: faltam ") + faltam + " min (até " + hora + ")";
+    }
+    const timer = setInterval(atualizar, 10000);
+    atualizar();
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) atualizar(); });
+})();
 
 /* ============================== 8. INICIALIZAÇÃO ============================== */
 let carrosselProd = null;
