@@ -1,9 +1,120 @@
 {
   "versao": 1,
-  "atualizadoEm": null,
+  "atualizadoEm": "2026-12-06T00:38:05.758Z",
   "config": {
     "canalWhatsapp": "",
     "porBlocoProdutos": 10
   },
-  "produtos": []
+  "produtos": [
+    {
+      "id": "a_mxb20ph8q2ck3",
+      "nome": "Ventilador de Coluna de Chão Turbo Vento Forte 3 Velocidades 110v/220v Bivolt",
+      "preco": "R$153,59/Promoção-Ultimas unidades",
+      "link": "https://s.shopee.com.br/4fyKgQZPI2",
+      "midia": {
+        "tipo": "imagem",
+        "arquivo": "assets/imagens/a_mxb20ph8q2ck3.png",
+        "v": "mxb20ph8"
+      }
+    },
+    {
+      "id": "a_mxb2bv5nmk3fh",
+      "nome": "Kit 2/4/6 peças Escova de cabelo quadrada para viagem pequena escova compacta dobrável com espelho mini pente de bolso",
+      "preco": "R$15,76 - R$33,54/Promoção - Ultimas unidades",
+      "link": "https://s.shopee.com.br/AAJHF8d7WB",
+      "midia": {
+        "tipo": "imagem",
+        "arquivo": "assets/imagens/a_mxb2bv5nmk3fh.png",
+        "v": "mxb2bv5n"
+      }
+    },
+    {
+      "id": "a_mxb2l5jl8xx2y",
+      "nome": "Garra De Cabelo Oval Fosca Presilhas para academia piranhas de cabelo blogueiras Coreanas Acessórios Vintage Clipe Garra",
+      "preco": "R$15,20/Promoção imperdível - Ultimas unidades",
+      "link": "https://s.shopee.com.br/2Vtq7WcWKx",
+      "midia": {
+        "tipo": "imagem",
+        "arquivo": "assets/imagens/a_mxb2l5jl8xx2y.png",
+        "v": "mxb2l5jl"
+      }
+    },
+    {
+      "id": "a_mxb2rirey2t4v",
+      "nome": "Bolsa Necessaire Maquiagem Higiene Viagem + Kit Manicure Alicate Unha Lixa Cortador Pinça Manicure",
+      "preco": "R$72,20/Pormocao imperdivel-Restam poucas unidades",
+      "link": "https://s.shopee.com.br/7VIW54oGVp",
+      "midia": {
+        "tipo": "imagem",
+        "arquivo": "assets/imagens/a_mxb2rirey2t4v.png",
+        "v": "mxb2rire"
+      }
+    },
+    {
+      "id": "a_mxb2ydd5qm1s4",
+      "nome": "Kit C/ 6 Esponja Magica Tira Mancha e Sujeiras Pesadas Bucha Melamina Espuma Mágica",
+      "preco": "R$29,89/Estoque limitado",
+      "link": "https://s.shopee.com.br/2BGzjdusWU",
+      "midia": {
+        "tipo": "imagem",
+        "arquivo": "assets/imagens/a_mxb2ydd5qm1s4.png",
+        "v": "mxb2ydd5"
+      }
+    },
+    {
+      "id": "a_mxb3frvlpgg67",
+      "nome": "Kit 10 Mini Escovas Limpa Furo de Chuveiro Desentope Ducha Cerdas Finas Teclado Celular Frestas",
+      "preco": "R$17,90/Achadinho Fantástico",
+      "link": "https://s.shopee.com.br/LpLZC9UeY",
+      "midia": {
+        "tipo": "imagem",
+        "arquivo": "assets/imagens/a_mxb3frvlpgg67.png",
+        "v": "mxb3frvl"
+      }
+    },
+    {
+      "id": "a_mxb3kjego3qto",
+      "nome": "Saco de Lavar Roupa | Kit 5 Sacos para Lavar Roupas Delicadas Zíper Reforçado, Protetor para Máquina de Lavar | LuxWash",
+      "preco": "R$38,60/Achadinho muito útil - Oferta",
+      "link": "https://s.shopee.com.br/5qAI7YzlCF",
+      "midia": {
+        "tipo": "imagem",
+        "arquivo": "assets/imagens/a_mxb3kjego3qto.png",
+        "v": "mxb3kjeg"
+      }
+    },
+    {
+      "id": "a_mxb3plow2cbl5",
+      "nome": "Garrafa Água Squeeze 500ml Térmica Inox Com Estampa Garrafa Térmica Inox",
+      "preco": "R$43,99 - R$49,99/Estoque Limitado",
+      "link": "https://s.shopee.com.br/5LE1WuqOf8",
+      "midia": {
+        "tipo": "imagem",
+        "arquivo": "assets/imagens/a_mxb3plow2cbl5.png",
+        "v": "mxb3plow"
+      }
+    },
+    {
+      "id": "a_mxb3x7ifv8n5b",
+      "nome": "Suporte Porta Cartão Adesivo de Silicone Para Celular Com 2 Divisórias Adesivo 3M",
+      "preco": "R$15,77/Estoque Limitado - Promoção",
+      "link": "https://s.shopee.com.br/1152NM9vPO",
+      "midia": {
+        "tipo": "imagem",
+        "arquivo": "assets/imagens/a_mxb3x7ifv8n5b.png",
+        "v": "mxb3x7if"
+      }
+    },
+    {
+      "id": "a_mxb44b3r9q3zz",
+      "nome": "Kit 10 Potes Herméticos Vidro 370ml Marmita Fitness Vidro Resistente com Tampa Hermética \"pequenas porções\"",
+      "preco": "R$73,80/Achadinho muito prático - Promoção",
+      "link": "https://s.shopee.com.br/5fqrwJUvBu",
+      "midia": {
+        "tipo": "imagem",
+        "arquivo": "assets/imagens/a_mxb44b3r9q3zz.png",
+        "v": "mxb44b3r"
+      }
+    }
+  ]
 }
