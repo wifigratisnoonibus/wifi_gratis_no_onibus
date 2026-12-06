@@ -163,6 +163,18 @@ button, input, select { font: inherit; color: inherit; }
 .fab-conexao.is-hidden { opacity: 0; visibility: hidden; pointer-events: none; }
 @media (min-width: 480px) { .fab-conexao { left: calc(50% + 110px); } }
 
+/* ---------- Busca de achadinhos ---------- */
+.busca { margin: 0 0 12px; }
+.busca-campo { position: relative; }
+.busca-campo .ico { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); font-size: 18px; color: var(--amber-600); pointer-events: none; }
+.busca input { width: 100%; height: 48px; padding: 0 44px 0 42px; border: 1.5px solid var(--amber-line); border-radius: 12px; background: #fff; font: inherit; font-size: 16px; color: var(--ink); outline: none; -webkit-appearance: none; appearance: none; }
+.busca input:focus { border-color: var(--amber-600); box-shadow: 0 0 0 3px rgba(185, 80, 11, 0.15); }
+.busca input::placeholder { color: #9A8E84; }
+.busca input::-webkit-search-cancel-button, .busca input::-webkit-search-decoration { -webkit-appearance: none; appearance: none; display: none; }
+.busca-limpar { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); width: 36px; height: 36px; border: 0; border-radius: 50%; background: var(--amber-50); color: var(--amber-600); font-size: 18px; font-weight: 700; cursor: pointer; }
+.busca-dica { margin: 6px 2px 0; font-size: 0.75rem; color: var(--ink-3); }
+.busca-nada { grid-column: 1 / -1; text-align: center; padding: 22px 12px; color: var(--ink-2); font-size: 0.9rem; background: #fff; border: 1px dashed var(--amber-line); border-radius: 12px; }
+
 /* ---------- Relógio da internet (só depois de conectar) ---------- */
 .relogio { position: sticky; top: 0; z-index: 800; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 14px; font-size: 0.9rem; font-weight: 700; text-align: center; line-height: 1.35; background: #0F6B45; color: #fff; transition: background-color .3s; }
 .relogio.acabando { background: #B9500B; animation: piscar 1.2s ease-in-out infinite; }
@@ -219,6 +231,14 @@ button, input, select { font: inherit; color: inherit; }
                 <div class="dots" id="prod-dots"></div>
                 <button type="button" class="seta" id="prod-prox" aria-label="Próximo bloco de produtos" hidden><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></button>
             </div>
+        </div>
+        <div class="busca" id="busca" hidden>
+            <div class="busca-campo">
+                <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <input type="search" id="busca-input" placeholder="O que você procura?" autocomplete="off" enterkeyhint="search" aria-label="Procurar achadinho">
+                <button type="button" class="busca-limpar" id="busca-limpar" aria-label="Limpar busca" hidden>×</button>
+            </div>
+            <p class="busca-dica">Você também pode arrastar para os lados para procurar o seu produto.</p>
         </div>
         <div class="vit-grid" id="prod-grid"></div>
     </section>
@@ -693,6 +713,33 @@ if (JA_CONECTADO) {
     document.addEventListener("visibilitychange", () => { if (!document.hidden) atualizar(); });
 })();
 
+/* ---------- Busca: filtra os achadinhos pelo nome (sem ligar para acentos e maiúsculas) ---------- */
+function semAcento(t) { return String(t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase(); }
+function iniciarBusca(dados) {
+    const caixa = $("busca"), input = $("busca-input"), limpar = $("busca-limpar");
+    if (!dados.produtos.length) { caixa.hidden = true; return; }
+    caixa.hidden = false;
+    let espera = null;
+    function filtrar() {
+        const q = semAcento(input.value).trim();
+        limpar.hidden = !q;
+        const palavras = q.split(/\s+/).filter(Boolean);
+        const lista = palavras.length ? dados.produtos.filter(it => { const alvo = semAcento(it.nome + " " + it.detalhe); return palavras.every(w => alvo.includes(w)); }) : dados.produtos;
+        if (carrosselProd) carrosselProd.destruir();
+        carrosselProd = null;
+        $("prod-dots").innerHTML = "";
+        $("prod-ant").hidden = $("prod-prox").hidden = true;
+        if (!lista.length) {
+            $("prod-grid").innerHTML = '<div class="busca-nada">Nenhum achadinho com “' + esc(input.value.trim()) + '”.<br>Tente outra palavra ou arraste para ver todos.</div>';
+            return;
+        }
+        carrosselProd = criarCarrossel({ lista, gridId: "prod-grid", dotsId: "prod-dots", antId: "prod-ant", proxId: "prod-prox", intervalo: PADRAO.intervaloProdutosMs, porBloco: dados.porBlocoProdutos });
+    }
+    input.addEventListener("input", () => { clearTimeout(espera); espera = setTimeout(filtrar, 250); });
+    input.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); clearTimeout(espera); filtrar(); input.blur(); } });
+    limpar.addEventListener("click", () => { input.value = ""; filtrar(); input.focus(); });
+}
+
 /* ============================== 8. INICIALIZAÇÃO ============================== */
 let carrosselProd = null;
 function mostrarAviso(titulo, texto) {
@@ -717,6 +764,7 @@ async function iniciar() {
     $("sec-produtos").hidden = dados.produtos.length === 0;
     $("vazio-aviso").hidden = dados.produtos.length > 0;
     if (dados.produtos.length) carrosselProd = criarCarrossel({ lista: dados.produtos, gridId: "prod-grid", dotsId: "prod-dots", antId: "prod-ant", proxId: "prod-prox", intervalo: PADRAO.intervaloProdutosMs, porBloco: dados.porBlocoProdutos });
+    iniciarBusca(dados);
     mostrarCanal(dados.canalWhatsapp);
     window.__vitrine = { produtos: () => carrosselProd };   // gancho para testes automatizados
 }
