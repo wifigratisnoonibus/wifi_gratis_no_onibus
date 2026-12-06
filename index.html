@@ -136,6 +136,11 @@ button, input, select { font: inherit; color: inherit; }
 .btn-whats { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; min-height: 52px; padding: 0 16px; border-radius: 12px; background: #25D366; color: #fff; font-size: 1rem; font-weight: 700; text-decoration: none; }
 .btn-whats:hover { background: #1EBE5A; }
 .btn-whats .ico { font-size: 22px; fill: currentColor; stroke: none; }
+.canal-conexao { margin-top: 12px; }
+.canal-conexao .btn-whats { min-height: 58px; text-align: left; }
+.btn-whats span { display: flex; flex-direction: column; line-height: 1.15; }
+.btn-whats small { font-size: 0.78rem; font-weight: 600; opacity: .92; }
+.canal-dica { margin: 6px 0 0 !important; font-size: 0.78rem !important; color: var(--ink-3) !important; }
 
 /* ---------- Área de conexão (final da página) ---------- */
 .conexao { padding: 26px 20px 28px; background: var(--green-50); border-top: 1px solid #BFD9C9; text-align: center; scroll-margin-top: 16px; }
@@ -220,10 +225,6 @@ button, input, select { font: inherit; color: inherit; }
 
     <div class="vazio-aviso" id="vazio-aviso" hidden>Em breve, achadinhos por aqui. Enquanto isso, conecte-se abaixo.</div>
 
-    <!-- ===================== CANAL DO WHATSAPP (opcional) ===================== -->
-    <section class="canal-section" id="canal-section" aria-label="Canal do WhatsApp" hidden>
-        <a class="btn-whats" id="canal-link" href="#" target="_blank" rel="noopener noreferrer"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 14.95L2 22l5.2-1.5A9.95 9.95 0 1 0 12.04 2zm5.8 14.1c-.25.7-1.45 1.35-2 1.4-.5.05-1.15.07-1.85-.12a15 15 0 0 1-1.7-.63c-3-1.3-4.95-4.3-5.1-4.5-.15-.2-1.2-1.6-1.2-3.05s.75-2.15 1.05-2.45c.27-.3.6-.37.8-.37h.58c.18 0 .43-.07.67.52.25.6.85 2.07.92 2.22.08.15.13.32.03.52-.1.2-.15.32-.3.5-.15.17-.32.38-.45.52-.15.15-.3.3-.13.6.17.3.77 1.27 1.65 2.05 1.13 1 2.1 1.32 2.4 1.47.3.15.47.12.65-.07.17-.2.75-.87.95-1.17.2-.3.4-.25.67-.15.27.1 1.72.82 2.02.97.3.15.5.22.57.35.08.12.08.72-.17 1.42z"/></svg>Seguir o canal no WhatsApp</a>
-    </section>
 
     <!-- ===================== BOTÃO VERDADEIRO DE CONEXÃO (final da página) ===================== -->
     <section class="conexao" id="conexao" tabindex="-1" aria-labelledby="conexao-titulo">
@@ -232,6 +233,10 @@ button, input, select { font: inherit; color: inherit; }
         <p>Toque no botão abaixo para se conectar ao Wi-Fi do ônibus.</p>
         <button type="button" class="btn-conectar" id="btn-conectar"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><circle cx="12" cy="20" r="1" fill="currentColor"/></svg>Conectar ao Wi-Fi</button>
         <div class="conexao-status" id="conexao-status" role="status" aria-live="polite" hidden></div>
+        <div class="canal-conexao" id="canal-section" hidden>
+            <a class="btn-whats" id="canal-link" href="#" target="_blank" rel="noopener noreferrer"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 14.95L2 22l5.2-1.5A9.95 9.95 0 1 0 12.04 2zm5.8 14.1c-.25.7-1.45 1.35-2 1.4-.5.05-1.15.07-1.85-.12a15 15 0 0 1-1.7-.63c-3-1.3-4.95-4.3-5.1-4.5-.15-.2-1.2-1.6-1.2-3.05s.75-2.15 1.05-2.45c.27-.3.6-.37.8-.37h.58c.18 0 .43-.07.67.52.25.6.85 2.07.92 2.22.08.15.13.32.03.52-.1.2-.15.32-.3.5-.15.17-.32.38-.45.52-.15.15-.3.3-.13.6.17.3.77 1.27 1.65 2.05 1.13 1 2.1 1.32 2.4 1.47.3.15.47.12.65-.07.17-.2.75-.87.95-1.17.2-.3.4-.25.67-.15.27.1 1.72.82 2.02.97.3.15.5.22.57.35.08.12.08.72-.17 1.42z"/></svg><span>Canal no WhatsApp<small>mais ofertas e achadinhos</small></span></a>
+            <p class="canal-dica" id="canal-dica">O canal abre depois que você tocar em <b>Conectar</b>.</p>
+        </div>
     </section>
 
     <footer class="site-footer">
@@ -642,6 +647,7 @@ if (JA_CONECTADO) {
     $("conexao-titulo").textContent = "Você está conectado! ✓";
     $("conexao").querySelector("p").textContent = "Aproveite seus 40 minutos de internet grátis e os achadinhos acima.";
     $("btn-conectar").hidden = true;
+    $("canal-dica").hidden = true;
     /* O botão flutuante continua, levando ao final da página (canal do WhatsApp e confirmação). */
     const fab = $("fab-conexao");
     fab.setAttribute("aria-label", "Ir para o final da página");
