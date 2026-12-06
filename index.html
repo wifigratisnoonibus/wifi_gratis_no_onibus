@@ -331,7 +331,7 @@ function montarCard(item) {
     if (item.video) {
         midia = `<div class="vit-img-wrap"><video class="vit-img vit-video" data-src="${esc(item.video)}"${item.imagem ? ` poster="${esc(item.imagem)}"` : ""} muted loop playsinline preload="none" aria-label="${esc(item.nome)}"></video></div>`;
     } else if (item.imagem) {
-        midia = `<div class="vit-img-wrap"><img src="${esc(item.imagem)}" alt="${esc(item.nome)}" class="vit-img" loading="lazy" decoding="async"></div>`;
+        midia = `<div class="vit-img-wrap"><img src="${esc(item.imagem)}" alt="${esc(item.nome)}" class="vit-img" loading="lazy" decoding="async" onerror="midiaNaRaiz(this)"></div>`;
     } else {
         midia = `<div class="empty-placeholder-box">${ICON_PLUS}</div>`;
     }
@@ -341,12 +341,31 @@ function montarCard(item) {
     return `<${tag} class="${classe}"${attrs}><div>${midia}<div class="vit-name">${esc(item.nome)}</div>${detalhe}</div>${botao}</${tag}>`;
 }
 
+/* Se a foto/vídeo não estiver em assets/imagens/ ou assets/videos/ (upload "achatado" no GitHub),
+   tenta o mesmo arquivo solto na raiz do site. Tenta só uma vez. */
+function semPasta(url) { return String(url || "").replace(/assets\/(imagens|videos)\//, ""); }
+function midiaNaRaiz(el) {
+    if (el.dataset.tentouRaiz) return;
+    el.dataset.tentouRaiz = "1";
+    el.src = semPasta(el.getAttribute("src"));
+}
+function posterNaRaiz(v) {
+    const p = v.getAttribute("poster");
+    if (!p) return;
+    const teste = new Image();
+    teste.onerror = () => { v.setAttribute("poster", semPasta(p)); };
+    teste.src = p;
+}
+
 /* Vídeos: só o bloco que está na tela existe no DOM; dentro dele, cada vídeo só baixa e toca quando fica visível. */
 const observadorVideos = ("IntersectionObserver" in window) ? new IntersectionObserver((entradas) => {
     entradas.forEach(en => {
         const v = en.target;
         if (en.isIntersecting) {
-            if (!v.getAttribute("src") && v.dataset.src) v.src = v.dataset.src;
+            if (!v.getAttribute("src") && v.dataset.src) {
+                v.addEventListener("error", () => { if (!v.dataset.tentouRaiz) { v.dataset.tentouRaiz = "1"; v.src = semPasta(v.dataset.src); v.play().catch(() => {}); } }, { once: false });
+                v.src = v.dataset.src;
+            }
             v.muted = true;
             const r = v.play(); if (r && r.catch) r.catch(() => {});   // se falhar, o poster continua visível
         } else { try { v.pause(); } catch (e) {} }
@@ -356,6 +375,7 @@ const observadorVideos = ("IntersectionObserver" in window) ? new IntersectionOb
 function hidratarVideos(raiz) {
     raiz.querySelectorAll("video[data-src]").forEach(v => {
         v.muted = true;
+        posterNaRaiz(v);
         if (observadorVideos) observadorVideos.observe(v);
         else { v.src = v.dataset.src; const r = v.play(); if (r && r.catch) r.catch(() => {}); }
     });
