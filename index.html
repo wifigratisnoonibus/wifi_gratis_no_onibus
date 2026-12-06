@@ -110,6 +110,13 @@ button, input, select { font: inherit; color: inherit; }
         .affiliate-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; font-size: 0.78rem; font-weight: 700; padding: 8px 10px; border-radius: 8px; }
         .affiliate-btn { background: var(--amber-600); color: #fff; }
         .affiliate-btn .ico { font-size: 14px; }
+        /* Cartão com dois botões: "Comprar agora" + "Compartilhar" */
+        .card-link { display: block; text-decoration: none; color: inherit; }
+        .card-acoes { display: flex; flex-direction: column; gap: 6px; }
+        .card-acoes .affiliate-btn { text-decoration: none; }
+        .btn-share { display: inline-flex; align-items: center; justify-content: center; gap: 6px; width: 100%; font: inherit; font-size: 0.78rem; font-weight: 700; padding: 7px 10px; border-radius: 8px; background: #fff; color: var(--amber-600); border: 1.5px solid var(--amber-600); cursor: pointer; }
+        .btn-share:active { background: var(--amber-50); }
+        .btn-share .ico { font-size: 14px; }
 
         
 
@@ -323,10 +330,10 @@ async function carregarDados() {
 }
 
 /* ============================== 4. CARTÕES E VÍDEOS ============================== */
+const ICON_SHARE = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>';
 function montarCard(item) {
-    const tag = item.link ? "a" : "div";
-    const attrs = item.link ? ` href="${esc(item.link)}" target="_blank" rel="sponsored noopener noreferrer"` : "";
     const classe = "affiliate-card";
+    const linkAttrs = item.link ? ` href="${esc(item.link)}" target="_blank" rel="sponsored noopener noreferrer"` : "";
     let midia;
     if (item.video) {
         midia = `<div class="vit-img-wrap"><video class="vit-img vit-video" data-src="${esc(item.video)}"${item.imagem ? ` poster="${esc(item.imagem)}"` : ""} muted loop playsinline preload="none" aria-label="${esc(item.nome)}"></video></div>`;
@@ -337,8 +344,11 @@ function montarCard(item) {
     }
     const detalhe = item.detalhe
         ? `<div class="affiliate-price">${esc(item.detalhe)}</div>` : "";
-    const botao = item.link ? `<span class="affiliate-btn">${ICON_BAG}Comprar agora</span>` : "";
-    return `<${tag} class="${classe}"${attrs}><div>${midia}<div class="vit-name">${esc(item.nome)}</div>${detalhe}</div>${botao}</${tag}>`;
+    const corpo = `${midia}<div class="vit-name">${esc(item.nome)}</div>${detalhe}`;
+    if (!item.link) return `<div class="${classe}"><div>${corpo}</div></div>`;
+    return `<div class="${classe}"><a class="card-link"${linkAttrs}>${corpo}</a>`
+        + `<div class="card-acoes"><a class="affiliate-btn"${linkAttrs}>${ICON_BAG}Comprar agora</a>`
+        + `<button type="button" class="btn-share" data-nome="${esc(item.nome)}" data-preco="${esc(item.detalhe)}" data-link="${esc(item.link)}">${ICON_SHARE}Compartilhar</button></div></div>`;
 }
 
 /* Se a foto/vídeo não estiver em assets/imagens/ ou assets/videos/ (upload "achatado" no GitHub),
@@ -571,6 +581,24 @@ function criarCarrossel({ lista, gridId, dotsId, antId, proxId, intervalo, porBl
         }
     };
 }
+
+/* ============================== 5b. COMPARTILHAR ============================== */
+/* Gaveta de compartilhar do celular (Chrome). Sem ela: abre o WhatsApp com a mensagem pronta.
+   O link compartilhado é o SEU link de afiliado. */
+async function compartilhar(nome, preco, link) {
+    const texto = "🛍️ Olha esse achadinho: " + nome + (preco ? " por " + preco : "");
+    if (navigator.share) {
+        try { await navigator.share({ title: nome, text: texto, url: link }); return; }
+        catch (e) { if (e && e.name === "AbortError") return; }   // pessoa fechou a gaveta
+    }
+    window.location.href = "https://wa.me/?text=" + encodeURIComponent(texto + " 👉 " + link);
+}
+document.addEventListener("click", (e) => {
+    const b = e.target.closest && e.target.closest(".btn-share");
+    if (!b) return;
+    e.preventDefault(); e.stopPropagation();
+    compartilhar(b.dataset.nome || "", b.dataset.preco || "", b.dataset.link || "");
+});
 
 /* ============================== 6. CANAL DO WHATSAPP ============================== */
 function mostrarCanal(url) {
